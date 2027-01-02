@@ -29,13 +29,13 @@ final class StdioLogger implements LoggerInterface
     }
 
     /** @api */
-    public static function create(): StdioLogger
+    public static function create(): self
     {
         return new self(new WritableResourceStream(STDOUT));
     }
 
     /** @api */
-    public function withHideLevel(bool $hideLevel): StdioLogger
+    public function withHideLevel(bool $hideLevel): self
     {
         $clone            = clone $this;
         $clone->hideLevel = $hideLevel;
@@ -44,7 +44,7 @@ final class StdioLogger implements LoggerInterface
     }
 
     /** @api */
-    public function withNewLine(bool $newLine): StdioLogger
+    public function withNewLine(bool $newLine): self
     {
         $clone          = clone $this;
         $clone->newLine = $newLine;
